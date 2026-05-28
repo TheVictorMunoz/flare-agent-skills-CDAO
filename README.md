@@ -46,6 +46,21 @@ export KEYSTORE_PASSWORD_PATH="./keystore-password"
 - Flare RPC access (public RPCs work)
 - ethers.js v6 (auto-installed)
 
+## Stablecoin Support
+
+AI agents can swap, quote, and route **USD₮0** (USDT0) natively across Enosys V3 and SparkDex V3.1 — no bridging required. USDT0 is the omnichain version of Tether's USDT, live on Flare mainnet at [`0xe7cd86e13AC4309349F30B3435a9d337750fC82D`](https://flarescan.com/token/0xe7cd86e13AC4309349F30B3435a9d337750fC82D).
+
+```bash
+# Quote: best rate for USDT0 across DEXs
+node skills/swap/scripts/aggregator.js quote WFLR USDT0 100
+
+# Swap FXRP → USDT0, auto-routes to best venue
+node skills/swap/scripts/aggregator.js swap FXRP USDT0 50 --slippage 1
+
+# Swap USDT0 → sFLR (liquid staking)
+node skills/swap/scripts/aggregator.js swap USDT0 SFLR 100 --slippage 1
+```
+
 ## Usage
 
 Each skill has a `SKILL.md` with full instructions. Skills work with OpenClaw agents or standalone:
@@ -60,8 +75,8 @@ AGENT_WALLET=0x... node skills/wallet/scripts/balance.js
 # FlareBank dashboard
 node skills/fb/scripts/fb.js dashboard
 
-# Swap tokens
-node skills/swap/scripts/aggregator.js quote WFLR FXRP 100
+# Swap tokens (including USDT0)
+node skills/swap/scripts/aggregator.js quote WFLR USDT0 100
 
 # Safe send with confirmation
 node skills/wallet/scripts/send.js --to 0x... --amount 100 --token WFLR --confirm --keystore ./keystore.json

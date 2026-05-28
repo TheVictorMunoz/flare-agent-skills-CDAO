@@ -126,6 +126,26 @@ node skills/swap/scripts/aggregator.js swap WFLR FXRP 100 --slippage 2
 /swap WFLR SFLR 100 --fee 500
 ```
 
+### USDT0 — Omnichain Stablecoin on Flare
+
+USD₮0 (`0xe7cd86e13AC4309349F30B3435a9d337750fC82D`) is the LayerZero-native, omnichain version of Tether's USDT deployed on Flare mainnet. Agents can enter and exit USDT0 positions directly — no bridge step needed.
+
+```bash
+# Best rate into USDT0 from FLR
+/swap agg WFLR USDT0 100
+
+# Exit USDT0 back to FXRP
+/swap agg USDT0 FXRP 50
+
+# Check live USDT0 price via FTSO
+/price USDT0
+
+# Liquid-stake proceeds: USDT0 → sFLR
+/swap agg USDT0 SFLR 100 --slippage 1
+```
+
+SparkDex V3.1 has dedicated WFLR/USDT0 liquidity; the aggregator picks it automatically when rates are better there.
+
 ## Keystore
 
 Default: `./keystore.json`
